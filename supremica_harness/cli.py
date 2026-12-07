@@ -34,11 +34,7 @@ def installation(value=None):
     if explicit:
         home = Path(explicit).expanduser().resolve()
     else:
-        subpaths = (
-            ("waters/windows/waters", "waters/windows", "waters", "waters/linux/waters")
-            if os.name == "nt"
-            else ("waters/linux/waters", "waters/linux", "waters", "waters/windows/waters")
-        )
+        subpaths = ("waters",)
         roots = [Path.cwd(), *Path(__file__).resolve().parents]
         candidates = [root / sub for root in roots for sub in subpaths]
         home = next((p for p in candidates if (p / "Supremica.jar").is_file()), candidates[0])

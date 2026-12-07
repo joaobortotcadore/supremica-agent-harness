@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download the official Waters/Supremica release and unpack it for the harness.
 
-Result: waters/<windows|linux>/waters/Supremica.jar (the layout the CLI searches).
+Result: waters/Supremica.jar (the folder the CLI searches).
 Only the Python standard library is used.
 """
 from __future__ import annotations
@@ -110,8 +110,8 @@ def main() -> int:
     ap.add_argument("--force", action="store_true", help="baixa e extrai novamente")
     args = ap.parse_args()
 
-    system, marker, arch = platform_key(args.arch)
-    target = ROOT / "waters" / system / "waters"
+    _, marker, arch = platform_key(args.arch)
+    target = ROOT / "waters"
     release = find_release(args.tag)
     tag = release["tag_name"]
     stamp = f"{tag} {marker} {arch}"

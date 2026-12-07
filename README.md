@@ -10,7 +10,7 @@ Ferramenta deste repositório para criar modelos Waters e executar análises e s
 make init        # alias: make configure
 ```
 
-Baixa o release oficial do [Supremica](https://github.com/Chalmers-Control-Automation-Mechatronics/Supremica/releases), escolhe o arquivo do seu sistema e da sua JVM (32 ou 64 bits) e extrai em `waters/` (ignorado pelo git). Sem `make`: `python scripts/configure.py`. Opções: `--force`, `--tag RELEASE_2.8`, `--arch amd64|x86`.
+Baixa o release oficial do [Supremica](https://github.com/Chalmers-Control-Automation-Mechatronics/Supremica/releases), escolhe o arquivo do seu sistema e da sua JVM (32 ou 64 bits) e extrai em `waters/` (ignorado pelo git). No Windows, sem `make` instalado, use `.\make init` (atalho `make.cmd`) ou `python scripts/configure.py`. Opções: `--force`, `--tag RELEASE_2.8`, `--arch amd64|x86`.
 
 ## Como executar
 
@@ -129,7 +129,7 @@ python3 supremica.py native -- -mono -synth -stats -o native-supervisor.wmod mac
 | `--heap 1g` | Memória da JVM (padrão `512m`) |
 | `--timeout 300` | Limite em segundos (padrão 120) |
 
-Os JARs são achados automaticamente em `waters/linux/waters` (Linux) ou `waters/windows/waters` (Windows).
+Os JARs são achados automaticamente em `waters/` (criada por `make init`).
 
 ## Resultado e códigos de saída
 

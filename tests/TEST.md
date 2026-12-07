@@ -1,6 +1,6 @@
 # Validação do Supremica Agent Harness
 
-Rode `make init` antes. Os testes usam os JARs reais em `waters/windows/waters` (Windows) ou `waters/linux/waters` (Linux), o exemplo JSON e o modelo existente `modelling/sampleExhauster/sampleExhauster.wmod`. Não simulam resultados de análise.
+Rode `make init` antes. Os testes usam os JARs reais em `waters/`, o exemplo JSON e o modelo existente `modelling/sampleExhauster/sampleExhauster.wmod`. Não simulam resultados de análise.
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -22,7 +22,7 @@ Não cobre todas as combinações de algoritmos, modelos grandes, interação vi
 
 ## Resultado — 2026-11-02
 
-Windows, Python 3.13, Java 1.8.0_391 (32 bits), Waters/Supremica IDE 2.7.1 em `waters/windows/waters`.
+Windows, Python 3.13, Java 1.8.0_391 (32 bits), Waters/Supremica IDE 2.7.1 em `waters/`.
 
 ```text
 test_build_json_and_controller_behavior ... ok
