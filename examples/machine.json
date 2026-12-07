@@ -1,0 +1,35 @@
+{
+  "name": "MachineWithReset",
+  "events": [
+    {"name": "start", "kind": "controllable"},
+    {"name": "finish", "kind": "uncontrollable"},
+    {"name": "reset", "kind": "controllable"}
+  ],
+  "automata": [
+    {
+      "name": "Machine", "kind": "plant",
+      "states": [
+        {"name": "Idle", "initial": true, "marked": true},
+        {"name": "Busy"}
+      ],
+      "transitions": [
+        {"source": "Idle", "event": "start", "target": "Busy"},
+        {"source": "Busy", "event": "finish", "target": "Idle"},
+        {"source": "Idle", "event": "reset", "target": "Idle"}
+      ]
+    },
+    {
+      "name": "RequireReset", "kind": "spec",
+      "states": [
+        {"name": "Ready", "initial": true, "marked": true},
+        {"name": "Working"},
+        {"name": "NeedsReset"}
+      ],
+      "transitions": [
+        {"source": "Ready", "event": "start", "target": "Working"},
+        {"source": "Working", "event": "finish", "target": "NeedsReset"},
+        {"source": "NeedsReset", "event": "reset", "target": "Ready"}
+      ]
+    }
+  ]
+}

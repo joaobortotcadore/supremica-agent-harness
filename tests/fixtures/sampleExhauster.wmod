@@ -1,0 +1,724 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<Module xmlns="http://waters.sourceforge.net/xsd/module" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="simpleControllerTCCJoao_vMT-3">
+<EventDeclList>
+<EventDecl Kind="PROPOSITION" Name=":accepting"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="read_high_temperature"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="read_normal_temperature"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="read_low_temperature"/>
+<EventDecl Kind="CONTROLLABLE" Name="exauster_on"/>
+<EventDecl Kind="CONTROLLABLE" Name="exauster_off"/>
+</EventDeclList>
+<ComponentList>
+<SimpleComponent Kind="PLANT" Name="TEMPERATURE_MODULE">
+<Graph>
+<NodeList>
+<SimpleNode Name="TEMPERATURE_LOW">
+<PointGeometry>
+<Point X="-384" Y="176"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="-140" Y="-7"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="TEMPERATURE_HIGH">
+<PointGeometry>
+<Point X="288" Y="176"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="12" Y="-8"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Initial="true" Name="NORMAL">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="-48" Y="176"/>
+</PointGeometry>
+<InitialArrowGeometry>
+<Point X="1" Y="-37"/>
+</InitialArrowGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="-22" Y="-44"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="NORMAL" Target="TEMPERATURE_HIGH">
+<LabelBlock>
+<SimpleIdentifier Name="read_high_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="-50" Y="-21"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="120" Y="129"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="TEMPERATURE_HIGH" Target="NORMAL">
+<LabelBlock>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="-57" Y="2"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="120" Y="223"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="NORMAL" Target="TEMPERATURE_LOW">
+<LabelBlock>
+<SimpleIdentifier Name="read_low_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="-65" Y="4"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-216" Y="218"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="TEMPERATURE_LOW" Target="NORMAL">
+<LabelBlock>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="-66" Y="-24"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-216" Y="134"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="EXAUSTER_MODULE">
+<Graph>
+<NodeList>
+<SimpleNode Name="EXAUSTER_RUNNING">
+<PointGeometry>
+<Point X="432" Y="272"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="13" Y="-10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Initial="true" Name="EXAUSTER_STOPPED">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="272" Y="272"/>
+</PointGeometry>
+<InitialArrowGeometry>
+<Point X="0" Y="-27"/>
+</InitialArrowGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="-140" Y="-21"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="EXAUSTER_RUNNING" Target="EXAUSTER_STOPPED">
+<LabelBlock>
+<SimpleIdentifier Name="exauster_off"/>
+<LabelGeometry Anchor="NW">
+<Point X="-36" Y="7"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="352" Y="292"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="EXAUSTER_STOPPED" Target="EXAUSTER_RUNNING">
+<LabelBlock>
+<SimpleIdentifier Name="exauster_on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-32" Y="-25"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="352" Y="252"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="E1">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="S0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="240" Y="112"/>
+</PointGeometry>
+<InitialArrowGeometry>
+<Point X="-11" Y="-1"/>
+</InitialArrowGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="480" Y="112"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="-14" Y="8"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S2">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="736" Y="112"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="2" Y="-21"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="S0" Target="S1">
+<LabelBlock>
+<SimpleIdentifier Name="read_high_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="-56" Y="-32"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="360" Y="90"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S1" Target="S2">
+<LabelBlock>
+<SimpleIdentifier Name="exauster_on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-33" Y="-26"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="617" Y="85"/>
+</SplineGeometry>
+<EndPointGeometry>
+<Point X="736" Y="112"/>
+</EndPointGeometry>
+</Edge>
+<Edge Source="S2" Target="S0">
+<LabelBlock>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="-26" Y="7"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="448" Y="209"/>
+</SplineGeometry>
+<EndPointGeometry>
+<Point X="240" Y="112"/>
+</EndPointGeometry>
+</Edge>
+<Edge Source="S1" Target="S0">
+<LabelBlock>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="-36" Y="6"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="357" Y="144"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0" Target="S0">
+<LabelBlock>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<SimpleIdentifier Name="read_low_temperature"/>
+<SimpleIdentifier Name="exauster_off"/>
+<LabelGeometry Anchor="NW">
+<Point X="-106" Y="-43"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="245" Y="63"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="E2">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="S0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="240" Y="112"/>
+</PointGeometry>
+<InitialArrowGeometry>
+<Point X="-24" Y="-1"/>
+</InitialArrowGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="480" Y="112"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="S0" Target="S1">
+<LabelBlock>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="-63" Y="-30"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="360" Y="90"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S1" Target="S0">
+<LabelBlock>
+<SimpleIdentifier Name="exauster_off"/>
+<SimpleIdentifier Name="read_high_temperature"/>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<SimpleIdentifier Name="read_low_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="-41" Y="8"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="360" Y="134"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0" Target="S0">
+<LabelBlock>
+<SimpleIdentifier Name="read_high_temperature"/>
+<SimpleIdentifier Name="read_low_temperature"/>
+<SimpleIdentifier Name="exauster_off"/>
+<LabelGeometry Anchor="NW">
+<Point X="-89" Y="-40"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="238" Y="53"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="E3">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="S0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="240" Y="96"/>
+</PointGeometry>
+<InitialArrowGeometry>
+<Point X="-24" Y="-1"/>
+</InitialArrowGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="480" Y="96"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S2">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="672" Y="96"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="S0" Target="S1">
+<LabelBlock>
+<SimpleIdentifier Name="exauster_on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-23" Y="-30"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="360" Y="74"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S1" Target="S0">
+<LabelBlock>
+<SimpleIdentifier Name="exauster_off"/>
+<LabelGeometry Anchor="NW">
+<Point X="-29" Y="6"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="360" Y="118"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S1" Target="S1">
+<LabelBlock>
+<SimpleIdentifier Name="read_high_temperature"/>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="-45" Y="-62"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="484" Y="40"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0" Target="S0">
+<LabelBlock>
+<SimpleIdentifier Name="read_low_temperature"/>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<SimpleIdentifier Name="read_high_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="-75" Y="-56"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="244" Y="36"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S1" Target="S2">
+<LabelBlock>
+<SimpleIdentifier Name="read_low_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="-62" Y="-27"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="576" Y="80"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S2" Target="S0">
+<LabelBlock>
+<SimpleIdentifier Name="exauster_off"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="437" Y="187"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SUPERVISOR" Name="sup">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="S0.S0.S0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="183" Y="182"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S0.S0.S1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="85" Y="316"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S0.S0.S2">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="67" Y="229"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S0.S1.S0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="267" Y="69"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S0.S1.S1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="167" Y="317"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S1.S0.S0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="324" Y="143"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S1.S0.S1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="108" Y="429"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S2.S0.S1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="346" Y="275"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="S0.S0.S0" Target="S0.S0.S0">
+<LabelBlock>
+<SimpleIdentifier Name="read_low_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="158" Y="130"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0.S0.S0" Target="S0.S1.S0">
+<LabelBlock>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+<Edge Source="S0.S0.S0" Target="S1.S0.S0">
+<LabelBlock>
+<SimpleIdentifier Name="read_high_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="260" Y="155"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0.S0.S1" Target="S0.S0.S0">
+<LabelBlock>
+<SimpleIdentifier Name="exauster_off"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="125" Y="248"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0.S0.S1" Target="S0.S0.S2">
+<LabelBlock>
+<SimpleIdentifier Name="read_low_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="60" Y="273"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0.S0.S1" Target="S0.S1.S1">
+<LabelBlock>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="125" Y="335"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0.S0.S1" Target="S1.S0.S1">
+<LabelBlock>
+<SimpleIdentifier Name="read_high_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="86" Y="384"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0.S0.S2" Target="S0.S0.S0">
+<LabelBlock>
+<SimpleIdentifier Name="exauster_off"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="115" Y="194"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0.S1.S0" Target="S0.S0.S0">
+<LabelBlock>
+<SimpleIdentifier Name="read_low_temperature"/>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="214" Y="106"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0.S1.S0" Target="S1.S0.S0">
+<LabelBlock>
+<SimpleIdentifier Name="read_high_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="314" Y="88"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0.S1.S1" Target="S0.S0.S0">
+<LabelBlock>
+<SimpleIdentifier Name="exauster_off"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="179" Y="250"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0.S1.S1" Target="S0.S0.S1">
+<LabelBlock>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="119" Y="315"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S0.S1.S1" Target="S0.S0.S2">
+<LabelBlock>
+<SimpleIdentifier Name="read_low_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+<Edge Source="S0.S1.S1" Target="S1.S0.S1">
+<LabelBlock>
+<SimpleIdentifier Name="read_high_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="151" Y="390"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S1.S0.S0" Target="S0.S1.S0">
+<LabelBlock>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="297" Y="100"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S1.S0.S0" Target="S2.S0.S1">
+<LabelBlock>
+<SimpleIdentifier Name="exauster_on"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="351" Y="209"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S1.S0.S1" Target="S0.S1.S1">
+<LabelBlock>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="131" Y="382"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S2.S0.S1" Target="S0.S1.S1">
+<LabelBlock>
+<SimpleIdentifier Name="read_normal_temperature"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="267" Y="306"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+</ComponentList>
+</Module>

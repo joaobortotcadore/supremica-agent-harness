@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.vscode/
+*.egg-info/
+
+# Waters/Supremica baixado por "make init"
+waters/
