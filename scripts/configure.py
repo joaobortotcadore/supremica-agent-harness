@@ -7,6 +7,7 @@ Only the Python standard library is used.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -15,7 +16,9 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -23,7 +26,7 @@ REPO = "Chalmers-Control-Automation-Mechatronics/Supremica"
 API = f"https://api.github.com/repos/{REPO}/releases"
 ROOT = Path(__file__).resolve().parent.parent
 MARKER = ".release"
-ASSET_RE = re.compile(r"https://github\.com/[^\s)\]]+/(waterside[^\s/)\]]*\.(?:zip|tar\.gz))")
+ASSET_RE = re.compile(r'''https://github\.com/[^\s)\]"<>]+/(waterside[^\s/)\]"<>]*\.(?:zip|tar\.gz))''')
 
 
 def fetch(url: str, accept: str | None = None) -> bytes:
@@ -67,8 +70,24 @@ def platform_key(arch: str | None) -> tuple[str, str, str]:
     return system, marker, arch
 
 
+def releases_from_atom() -> list[dict]:
+    """Fallback without API quota: the public releases feed carries the release notes."""
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    root = ET.fromstring(fetch(f"https://github.com/{REPO}/releases.atom"))
+    out = []
+    for entry in root.findall("a:entry", ns):
+        tag = entry.findtext("a:id", "", ns).rsplit("/", 1)[-1]
+        body = html.unescape(entry.findtext("a:content", "", ns))
+        out.append({"tag_name": tag, "body": body, "assets": [], "prerelease": False})
+    return out
+
+
 def find_release(tag: str | None) -> dict:
-    releases = json.loads(fetch(API, "application/vnd.github+json"))
+    try:
+        releases = json.loads(fetch(API, "application/vnd.github+json"))
+    except (urllib.error.URLError, OSError) as exc:
+        print(f"aviso: API do GitHub indisponível ({exc}); usando o feed de releases.", file=sys.stderr)
+        releases = releases_from_atom()
     releases = [r for r in releases if not r.get("draft")]
     if tag:
         releases = [r for r in releases if r["tag_name"] == tag]
