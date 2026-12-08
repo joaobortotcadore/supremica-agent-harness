@@ -75,7 +75,7 @@ python3 supremica.py synthesize motor.wmod -o motor-supervisor.wmod
 python3 supremica.py model build examples/machine.json -o machine.wmod
 ```
 
-Formato do JSON em [examples/machine.json](examples/machine.json) e em [MODELING.md](MODELING.md).
+Formato do JSON em [examples/machine.json](examples/machine.json) e em [docs/MODELING.md](docs/MODELING.md).
 
 ### Consultar modelo
 
@@ -155,4 +155,22 @@ Cria o comando `supremica-cli`, equivalente a `supremica.py`.
 python3 -m unittest discover -s tests -v
 ```
 
-Detalhes em [tests/TEST.md](tests/TEST.md).
+Detalhes em [docs/TESTING.md](docs/TESTING.md).
+
+## Estrutura do repositório
+
+```
+src/supremica_harness/   código da CLI
+  cli.py                 argparse, dispatch e prompt interativo
+  engine.py              localiza o Waters/Java e executa a CLI nativa
+  analysis.py            verify, synthesize, sync e count
+  inspection.py          resumo da estrutura XML
+  modeling/              edição de .wmod (xmlio, editing, layout, storage, build, describe, commands)
+tests/                   testes de integração com o motor real
+docs/                    MODELING.md e TESTING.md
+examples/                definições JSON de exemplo
+scripts/configure.py     baixa e prepara o Waters/Supremica (make init)
+AGENTS.md                guia para agentes de IA
+```
+
+Também funciona como módulo: `PYTHONPATH=src python -m supremica_harness <comando>`.

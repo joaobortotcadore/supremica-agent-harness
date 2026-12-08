@@ -1,132 +1,21 @@
-"""Repository CLI: model editing plus the real Waters/Supremica engine."""
+"""Command-line interface: argument parsing, dispatch and the interactive prompt."""
 import argparse
-import csv
 import json
 import math
-import os
-from pathlib import Path
 import shlex
-import shutil
-import subprocess
 import sys
-import tempfile
 import xml.etree.ElementTree as ET
 
 from . import modeling
-
-MAIN_CLASS = "net.sourceforge.waters.model.analysis.cli.CommandLineTool"
-ALGORITHMS = ("mono", "comp", "bdd", "gnb", "mod", "native", "po", "slice", "sup", "trcomp", "trmono")
-CHECKS = {"nonblocking": "conf", "controllable": "cont", "deadlock": "dl", "language-inclusion": "lang",
-          "diagnosable": "diag", "coobservable": "coobs", "loop": "loop"}
-
-
-class CLIError(ValueError):
-    pass
+from .analysis import ALGORITHMS, CHECKS, analyze
+from .engine import execute, input_file, installation
+from .errors import CLIError
+from .inspection import xml_info
 
 
 class Parser(argparse.ArgumentParser):
     def error(self, message):
         raise CLIError(message)
-
-
-def installation(value=None):
-    explicit = value or os.environ.get("SUPREMICA_HOME")
-    if explicit:
-        home = Path(explicit).expanduser().resolve()
-    else:
-        subpaths = ("waters",)
-        roots = [Path.cwd(), *Path(__file__).resolve().parents]
-        candidates = [root / sub for root in roots for sub in subpaths]
-        home = next((p for p in candidates if (p / "Supremica.jar").is_file()), candidates[0])
-    if not (home / "Supremica.jar").is_file():
-        raise CLIError(f"Supremica.jar não encontrado em {home}. Use --home ou SUPREMICA_HOME.")
-    return home
-
-
-def execute(args, native):
-    home = installation(args.home)
-    java = shutil.which(args.java or os.environ.get("SUPREMICA_JAVA") or "java")
-    if not java:
-        raise CLIError("Java não encontrado. Configure PATH ou --java.")
-    command = [java, "-Djava.awt.headless=true", "-Dfile.encoding=UTF-8", "-Duser.language=en",
-               "-Duser.country=US", f"-Djava.library.path={home}", f"-Xmx{args.heap}",
-               "-cp", str(home / "*"), MAIN_CLASS] + native
-    try:
-        proc = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace", timeout=args.timeout)
-    except subprocess.TimeoutExpired as exc:
-        raise CLIError(f"Tempo limite excedido ({args.timeout}s); processo Java encerrado.") from exc
-    if proc.returncode or "FATAL ERROR" in proc.stderr or "FATAL ERROR" in proc.stdout:
-        raise CLIError((proc.stderr or proc.stdout).strip() or f"Java terminou com código {proc.returncode}")
-    return {"command": command, "returncode": proc.returncode, "stdout": proc.stdout, "stderr": proc.stderr}
-
-
-def input_file(value):
-    path = Path(value).expanduser().resolve()
-    if not path.is_file():
-        raise CLIError(f"Arquivo não encontrado: {path}")
-    return path
-
-
-def xml_info(path):
-    root = modeling.read_xml(path)
-    local = lambda node: node.tag.rsplit("}", 1)[-1]
-    if local(root) not in ("Module", "ProductDES"):
-        raise CLIError(f"Formato não suportado: {local(root)}")
-    return {"path": str(path), "name": root.get("Name"), "format": local(root),
-            "components": [{"name": n.get("Name"), "kind": n.get("Kind"),
-                            "states": sum(local(s) in ("SimpleNode", "State") for s in n.iter()),
-                            "transitions": sum(local(s) in ("Transition", "Edge") for s in n.iter())}
-                           for n in root.iter() if local(n) in ("SimpleComponent", "Instance", "Automaton")],
-            "events": [{"name": n.get("Name"), "kind": n.get("Kind")}
-                       for n in root.iter() if local(n) in ("EventDecl", "Event")]}
-
-
-def analyze(args):
-    model = input_file(args.model)
-    operation = {"verify": CHECKS.get(getattr(args, "property", "")),
-                 "synthesize": "synth", "sync": "sync", "count": "count"}[args.command]
-    output = Path(args.output).expanduser().resolve() if getattr(args, "output", None) else None
-    if output:
-        if output == model:
-            raise CLIError("A saída deve ser diferente da entrada.")
-        if output.exists() and not args.overwrite:
-            raise CLIError(f"Saída já existe: {output}. Use --overwrite.")
-        if output.suffix.lower() != ".wmod":
-            raise CLIError("Use a extensão .wmod para a saída de synthesize.")
-        if not output.parent.is_dir():
-            raise CLIError(f"Diretório de saída não existe: {output.parent}")
-    with tempfile.TemporaryDirectory(prefix="supremica-") as folder:
-        stats = Path(folder) / "stats.csv"
-        artifact = Path(folder) / ("result" + output.suffix) if output else None
-        native = [f"-{args.algorithm}", f"-{operation}"]
-        native += ["-csv", str(stats)]
-        if artifact:
-            native += ["-o", str(artifact)]
-        if args.stats:
-            native.append("-stats")
-        result = execute(args, native + ["--", str(model)])
-        rows = []
-        if stats.is_file():
-            with stats.open(encoding="utf-8", newline="") as stream:
-                rows = list(csv.DictReader(stream))
-        if len(rows) != 1 or rows[0].get("Result") not in ("true", "false"):
-            raise CLIError("O Supremica não concluiu a análise.\n" + result["stdout"] + result["stderr"])
-        result.update(operation=args.command, model=str(model),
-                      satisfied=rows[0]["Result"] == "true" if rows else None,
-                      statistics=rows, output=None)
-        if artifact and artifact.is_file():
-            if artifact.suffix.lower() == ".wmod":
-                modeling.save_model(modeling.read_model(artifact), artifact, overwrite=True)
-            xml_info(artifact)
-            if args.overwrite:
-                shutil.copyfile(artifact, output)
-            else:
-                with output.open("xb") as target, artifact.open("rb") as source:
-                    shutil.copyfileobj(source, target)
-            result["output"] = str(output)
-        elif artifact and result["satisfied"]:
-            raise CLIError("O Supremica não produziu a saída solicitada.")
-        return result
 
 
 def parser():

@@ -89,7 +89,7 @@ Use `--overwrite` em `model build` ou `synthesize` para substituir uma saída ex
 
 Prompt sugerido:
 
-> Leia MODELING.md e examples/machine.json. A partir dos requisitos abaixo, crie plantas e especificações FSM, justifique eventos controláveis/incontroláveis e estados marcados, gere o JSON e use supremica.cmd para construir, verificar e sintetizar o supervisor. Confira os cenários permitidos e proibidos e entregue os arquivos e resultados. Requisitos: [...].
+> Leia docs/MODELING.md e examples/machine.json. A partir dos requisitos abaixo, crie plantas e especificações FSM, justifique eventos controláveis/incontroláveis e estados marcados, gere o JSON e use supremica.cmd para construir, verificar e sintetizar o supervisor. Confira os cenários permitidos e proibidos e entregue os arquivos e resultados. Requisitos: [...].
 
 ## Desenho e limites
 

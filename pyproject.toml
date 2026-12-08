@@ -12,5 +12,5 @@ requires-python = ">=3.10"
 supremica-cli = "supremica_harness.cli:main"
 
 [tool.setuptools.packages.find]
-where = ["."]
+where = ["src"]
 include = ["supremica_harness*"]
